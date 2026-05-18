@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<SplitPane dividerPositions="0.35" prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hepsisepette.client.controller.KurumsalController">
+    <items>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <Label text="Yeni Ürün Ekle" textFill="#333333">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Button onAction="#cikisYapTiklandi" style="-fx-background-color: transparent; -fx-text-fill: #d32f2f; -fx-font-weight: bold; -fx-cursor: hand;" text="🚪 Çıkış Yap" />
+            </HBox>
+
+            <TextField fx:id="urunAdiField" prefHeight="35.0" promptText="Ürün Adı" />
+
+            <ComboBox fx:id="kategoriCombo" maxWidth="Infinity" prefHeight="35.0" promptText="Kategori Seçiniz" />
+
+            <HBox spacing="10.0">
+                <TextField fx:id="fiyatField" prefHeight="35.0" promptText="Fiyat (TL)" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="stokField" prefHeight="35.0" promptText="Başlangıç Stoğu" HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <Region prefHeight="0.0" prefWidth="306.0" VBox.vgrow="ALWAYS" />
+
+             <Label fx:id="kullaniciBilgiLabel" text="Giriş Yapılmadı" textFill="#757575">
+                 <font>
+               <Font name="System Italic" size="14.0" />
+            </font>
+             </Label>
+
+            <Button maxWidth="Infinity" onAction="#urunEkleTiklandi" prefHeight="40.0" prefWidth="306.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand;" text="Ürünü Vitrine Ekle" />
+        </VBox>
+
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label text="Mevcut Envanter (Stok Durumu)">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+            <TableView fx:id="envanterTablosu" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idKolonu" prefWidth="50.0" text="ID" />
+                    <TableColumn fx:id="urunAdKolonu" prefWidth="250.0" text="Ürün Adı" />
+                    <TableColumn fx:id="fiyatKolonu" prefWidth="100.0" text="Fiyat" />
+                    <TableColumn fx:id="stokKolonu" prefWidth="100.0" text="Güncel Stok" />
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField fx:id="adetGirField" prefHeight="35.0" prefWidth="100.0" promptText="+ Adet Girin" />
+                <Button onAction="#stokEkleTiklandi" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Seçili Ürüne Stok Ekle" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#urunSilTiklandi" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" text="Seçili Ürünü Sil" />
+            </HBox>
+        </VBox>
+    </items>
+</SplitPane>

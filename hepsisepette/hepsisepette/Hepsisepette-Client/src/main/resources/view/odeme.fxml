@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hepsisepette.client.controller.OdemeController">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="20.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" prefWidth="300.0">
+        <Button text="⬅ Sepete Dön" onAction="#geriDonTiklandi" style="-fx-background-color: transparent; -fx-text-fill: #555555; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Label text="Ödeme Noktası">
+        <font>
+            <Font name="System Bold" size="22.0"/>
+        </font>
+    </Label>
+
+    <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #f5f5f5; -fx-background-radius: 5; -fx-padding: 15;">
+        <Label text="Toplam Tahsilat Tutarı" textFill="#666666"/>
+        <Label fx:id="toplamTutarLabel" text="0.00 TL" textFill="#e91e63">
+            <font>
+                <Font name="System Bold" size="26.0"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <Separator prefWidth="200.0" />
+
+    <TextField fx:id="kartSahibiField" promptText="Kart Üzerindeki İsim ve Soyisim" prefWidth="300.0" prefHeight="35.0"/>
+
+    <TextField fx:id="kartNoField" promptText="Kart Numarası (16 Hane)" prefWidth="300.0" prefHeight="35.0"/>
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <TextField fx:id="sonKullanmaField" promptText="Ay/Yıl (AA/YY)" prefWidth="145.0" prefHeight="35.0"/>
+        <TextField fx:id="cvcField" promptText="Güvenlik Kodu (CVV)" prefWidth="145.0" prefHeight="35.0"/>
+    </HBox>
+
+    <Button text="Ödemeyi Tamamla" onAction="#odemeYapTiklandi" prefWidth="300.0" prefHeight="45.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand;"/>
+
+    <Label fx:id="odemeDurumLabel" textFill="#388e3c" wrapText="true">
+        <font>
+            <Font name="System Bold" size="13.0"/>
+        </font>
+    </Label>
+</VBox>

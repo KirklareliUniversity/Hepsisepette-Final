@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hepsisepette.client.controller.GirisController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0"/>
+    </padding>
+
+    <Label text="Hepsisepette'ye Hoş Geldiniz" textFill="#ff6600">
+        <font>
+            <Font name="System Bold" size="24.0"/>
+        </font>
+    </Label>
+
+    <Label text="Lütfen giriş türünüzü seçin:" textFill="#666666"/>
+
+    <HBox alignment="CENTER" spacing="20.0">
+        <fx:define>
+            <ToggleGroup fx:id="girisTuruGroup"/>
+        </fx:define>
+        <RadioButton fx:id="radioMusteri" text="Bireysel Müşteri" toggleGroup="$girisTuruGroup" selected="true">
+            <font><Font size="14.0"/></font>
+        </RadioButton>
+        <RadioButton fx:id="radioKurumsal" text="Kurumsal Satıcı" toggleGroup="$girisTuruGroup">
+            <font><Font size="14.0"/></font>
+        </RadioButton>
+    </HBox>
+
+    <Separator prefWidth="280.0" />
+
+    <TextField fx:id="emailField" promptText="E-posta Adresi" prefWidth="300.0" prefHeight="40.0"/>
+    <PasswordField fx:id="sifreField" promptText="Şifre" prefWidth="300.0" prefHeight="40.0"/>
+
+    <Button text="Giriş Yap" onAction="#girisYapTiklandi" prefWidth="300.0" prefHeight="45.0" style="-fx-background-color: #ff6600; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+    <Hyperlink text="Hesabın yok mu? Hemen Kayıt Ol" onAction="#kayitOlSayfasinaGit"/>
+
+    <Label fx:id="hataMesajiLabel" textFill="#d32f2f" wrapText="true"/>
+</VBox>
